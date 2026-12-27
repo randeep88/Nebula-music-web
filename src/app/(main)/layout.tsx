@@ -27,8 +27,8 @@ const MainLayout = ({ children }: { children: any }) => {
 
   if (isLoading || isFetching || !isAuthenticated || !token) {
     return (
-      <div className="flex h-dvh w-full items-center justify-center">
-        <Spinner />
+      <div className="flex h-full w-full items-center justify-center">
+        <Spinner variant="dots" className="size-8" color="white" />
       </div>
     )
   }

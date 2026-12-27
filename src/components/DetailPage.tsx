@@ -13,9 +13,7 @@ import Link from "next/link"
 import { Clock, Shuffle } from "lucide-react"
 import { Button, ScrollArea, Spinner } from "panelui-web"
 import { PauseCircle, PlayCircle } from "@mui/icons-material"
-import { QueryClient, useQuery } from "@tanstack/react-query"
-import { useHorizontalScroll } from "@/src/hooks/useHorizontalScroll"
-import { usePlayerStore } from "@/src/store/usePlayerStore"
+import { useQuery } from "@tanstack/react-query"
 import { SafeImage } from "./SafeImage"
 import { Icon } from "./Icon"
 import { Empty } from "./EmptyView"
@@ -23,9 +21,6 @@ import Songs from "./Songs"
 import MediaCard from "./MediaCard"
 import ExpandableSearch from "./ExpandableSearch"
 import { formatDurationTime } from "../utils/formatDuration"
-import { getPlaylistTracks } from "../hooks/usePlaylistData"
-import { getAlbumTracks } from "../hooks/useAlbumData"
-import { getArtistTracks } from "../hooks/useArtistData"
 import useSuggestedSongs from "../hooks/useSuggestedSongs"
 import { useDominantColor } from "../hooks/useDominantColor"
 import { getLyrics } from "../services/lyrics"
@@ -1083,11 +1078,7 @@ const DetailScreen = ({
           <div className="relative z-9 flex flex-col gap-4 bg-secondary/25 pb-40 text-sm text-muted-foreground backdrop-blur-2xl">
             {isLoading ? (
               <div className="mx-4 py-20">
-                <Spinner
-                  variant="spokes"
-                  color="white"
-                  className="h-full w-full"
-                />
+                <Spinner variant="ring" color="white" className="size-8" />
               </div>
             ) : isEmptyCollection ? (
               <>

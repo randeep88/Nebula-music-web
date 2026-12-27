@@ -20,7 +20,7 @@ const ArtistDetails = () => {
   if (isPending) {
     return (
       <div className="flex h-full w-full items-center justify-center">
-        <Spinner variant="ring" color="white" size="lg" />
+        <Spinner variant="dots" className="size-8" color="white" />
       </div>
     )
   }

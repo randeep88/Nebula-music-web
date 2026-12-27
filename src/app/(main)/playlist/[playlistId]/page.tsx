@@ -69,8 +69,8 @@ const PlaylistDetails = () => {
 
   if (isPending || isSongsLoading) {
     return (
-      <div className="h-full">
-        <Spinner variant="dither" size="lg" color="white" />
+      <div className="flex h-full w-full items-center justify-center">
+        <Spinner variant="dots" className="size-8" color="white" />
       </div>
     )
   }

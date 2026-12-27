@@ -3,17 +3,12 @@
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { Menu } from "@/components/panelui/menu"
-import { usePlayer } from "@/src/hooks/usePlayer"
 import { useLibrary } from "@/src/hooks/useLibrary"
-import useLastPlayedSong from "@/src/hooks/useLastPlayedSong"
-import { useRecentStore } from "@/src/store/useRecentStore"
-import { getSongId } from "@/src/utils/songUtils"
 import AppToast from "./Toast"
 import { Icon } from "./Icon"
 import ContextMenu from "./ContextMenu"
 import { Spinner } from "panelui-web"
 import DeleteMyPlaylistDialog from "./DeleteMyPlaylistDialog"
-import { useShare } from "../hooks/useShare"
 import ShareSubmenu from "./ShareSubmenu"
 import { useDownload } from "../hooks/useDownload"
 import { Shuffle } from "lucide-react"
@@ -297,7 +292,7 @@ const MediaOptionsSheet = ({
       >
         {isLoading ? (
           <div className="flex h-50 w-full items-center justify-center">
-            <Spinner variant="ring" size="lg" className="text-primary" />
+            <Spinner variant="ring" size="lg" className="text-white" />
           </div>
         ) : (
           <>

@@ -9,7 +9,7 @@ import { getSongId, toSongRecent } from "@/src/utils/songUtils"
 import { getAlbumTracks } from "@/src/hooks/useAlbumData"
 import { getPlaylistTracks } from "@/src/hooks/usePlaylistData"
 import { useQueryClient } from "@tanstack/react-query"
-import { useParams, useRouter, useSearchParams } from "next/navigation"
+import { useParams, useSearchParams } from "next/navigation"
 import { ScrollArea, Spinner } from "panelui-web"
 import { homeSections } from "../config/sections"
 import {
@@ -82,7 +82,12 @@ const TrendingSection = ({ language }: { language: string }) => {
     updateLastPlayedSong(getSongId(item))
   }
 
-  if (query.isPending) return <Spinner />
+  if (query.isPending)
+    return (
+      <div className="flex h-full w-full items-center justify-center">
+        <Spinner variant="dots" className="size-8" color="white" />
+      </div>
+    )
   if (query.isError) return <p>Unable to load trending songs.</p>
 
   return (
@@ -126,7 +131,12 @@ const NewReleasesSection = () => {
     return []
   }
 
-  if (query.isPending) return <Spinner />
+  if (query.isPending)
+    return (
+      <div className="flex h-full w-full items-center justify-center">
+        <Spinner variant="dots" className="size-8" color="white" />
+      </div>
+    )
   if (query.isError) return <p>Unable to load new releases.</p>
 
   return (
@@ -161,7 +171,12 @@ const FeaturedPlaylistsSection = () => {
     return []
   }
 
-  if (query.isPending) return <Spinner />
+  if (query.isPending)
+    return (
+      <div className="flex h-full w-full items-center justify-center">
+        <Spinner variant="dots" className="size-8" color="white" />
+      </div>
+    )
   if (query.isError) return <p>Unable to load featured playlists.</p>
 
   return (
@@ -204,7 +219,12 @@ const MyPlaylistsSection = () => {
     [queryClient]
   )
 
-  if (query.loadingPlaylists) return <Spinner />
+  if (query.loadingPlaylists)
+    return (
+      <div className="flex h-full w-full items-center justify-center">
+        <Spinner variant="dots" className="size-8" color="white" />
+      </div>
+    )
 
   return (
     <MediaGrid>

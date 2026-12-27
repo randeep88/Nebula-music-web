@@ -32,8 +32,8 @@ const AlbumDetails = () => {
 
   if (isPending) {
     return (
-      <div className="h-full">
-        <Spinner variant="orbit" color="white" className="h-full w-full" />
+      <div className="flex h-full w-full items-center justify-center">
+        <Spinner variant="dots" className="size-8" color="white" />
       </div>
     )
   }

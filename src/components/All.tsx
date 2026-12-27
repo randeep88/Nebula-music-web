@@ -4,13 +4,8 @@ import { memo, useCallback, useMemo } from "react"
 import { useQueryClient } from "@tanstack/react-query"
 import { ResultKind, rankSearchResults } from "@/src/utils/searchRanking"
 import { usePlayer } from "@/src/hooks/usePlayer"
-import { getSongId, toSongRecent } from "@/src/utils/songUtils"
-import useLastPlayedSong from "@/src/hooks/useLastPlayedSong"
 import { useRecentStore } from "@/src/store/useRecentStore"
-import { getPlaylistTracks } from "@/src/hooks/usePlaylistData"
-import { getAlbumTracks } from "@/src/hooks/useAlbumData"
-import { getArtistTracks } from "@/src/hooks/useArtistData"
-import MediaCard, { isInList } from "./MediaCard"
+import MediaCard from "./MediaCard"
 import { SafeImage } from "./SafeImage"
 import Songs from "./Songs"
 import { Button } from "panelui-web"
@@ -89,7 +84,6 @@ const All = ({
   handlePlaySong: (song: any) => void
   openMedia: (item: any, type: MediaKind) => void
 }) => {
-  const queryClient = useQueryClient()
   const router = useRouter()
   const addRecent = useRecentStore((s) => s.addRecent)
   const { isSongPlaying } = usePlayer()
