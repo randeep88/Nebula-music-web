@@ -49,7 +49,7 @@ const HomeContent = () => {
   }
 
   return (
-    <div className="relative isolate pt-10">
+    <div className="relative isolate py-10">
       <div
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 transition-colors duration-700 ease-in-out"
         style={{
@@ -65,14 +65,14 @@ const HomeContent = () => {
       <div className="relative space-y-10">
         <QuickPlayGrid />
         <DailyMixList />
+        <SuggestedSongsList />
         <RecentsList onPress={handleRecentPress} />
         <TrendingSongList title="Punjabi Hits" language="punjabi" />
         <TrendingSongList title="Hindi Hits" language="hindi" />
         <TrendingSongList title="Global Hits" language="english" />
-        <FeaturedPlaylistList title="Featured Playlists" />
         <NewReleasesList title="New Releases" />
+        <FeaturedPlaylistList title="Featured Playlists" />
         <MoreLikeThis />
-        <SuggestedSongsList />
       </div>
     </div>
   )

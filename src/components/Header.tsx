@@ -100,9 +100,18 @@ const Header = () => {
             <HeaderMenu user={user} logout={logout} />
           ) : (
             <div className="flex items-center gap-5">
-              <Button className="rounded-full">Login</Button>
+              <Button
+                onClick={() => router.push("/login")}
+                className="rounded-full"
+              >
+                Login
+              </Button>
 
-              <Button variant="secondary" className="rounded-full">
+              <Button
+                onClick={() => router.push("/signup")}
+                variant="secondary"
+                className="rounded-full"
+              >
                 Sign Up
               </Button>
             </div>
