@@ -4,6 +4,7 @@ import RootProvider from "../components/RootProvider"
 import LastPlayedSongLoader from "@/src/components/LastPlayedSongLoader"
 
 import localFont from "next/font/local"
+import { Metadata } from "next"
 
 const spotifyFont = localFont({
   src: [
@@ -50,6 +51,16 @@ const spotifyFont = localFont({
   ],
   variable: "--font-spotify",
 })
+
+export const metadata: Metadata = {
+  title: "Nebula",
+  description: "Your music, your way.",
+  icons: {
+    icon: "/logo-new.png",
+    shortcut: "/logo-new.png",
+    apple: "/logo-new.png",
+  },
+}
 
 export default function RootLayout({
   children,
