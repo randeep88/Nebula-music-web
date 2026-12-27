@@ -170,16 +170,16 @@ export default function Searchbar() {
 
       {showDropdown && (
         <div className="absolute top-full right-0 left-0 z-999 mt-2 overflow-hidden rounded-lg bg-muted p-2 shadow-lg shadow-neutral-900">
-          <div className="flex w-full items-center justify-between">
-            <p className="px-3 pt-2 pb-1 text-base font-semibold text-white/90">
+          <div className="flex w-full items-center justify-between px-3">
+            <p className="pt-2 pb-1 text-base font-semibold text-white/90">
               Recent searches
             </p>
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              <div className="flex items-center">
-                <ArrowUp size={20} /> Up
+              <div className="flex items-center gap-1 rounded-sm border p-1 pe-2">
+                <ArrowUp size={16} /> Up
               </div>
-              <div className="flex items-center">
-                <ArrowDown size={20} /> Down
+              <div className="flex items-center gap-1 rounded-sm border p-1 pe-2">
+                <ArrowDown size={16} /> Down
               </div>
             </div>
           </div>
