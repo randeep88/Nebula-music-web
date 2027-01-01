@@ -828,7 +828,13 @@ const DetailScreen = ({
       ? "my-playlist"
       : (type.toLowerCase() as UniversalMediaType)
 
-  const detailEntityId = isLikedSongs ? "liked-songs" : (id ?? song?.id)
+  const songId = String(song?.id ?? id ?? "")
+
+  const detailEntityId = isLikedSongs
+    ? "liked-songs"
+    : isSong
+      ? songId
+      : (id ?? song?.id)
 
   const {
     isCurrentSource: isCurrentList,
@@ -836,8 +842,20 @@ const DetailScreen = ({
     isShuffledFromIt: shuffleActive,
   } = getEntityPlaybackState(detailType, detailEntityId)
 
-  const entityPayload = useMemo(
-    () => ({
+  const entityPayload = useMemo(() => {
+    if (isSong) {
+      return {
+        type: "song" as const,
+        id: songId,
+        title,
+        image: uri,
+        item: song,
+        tracks: songList,
+        startSong: song,
+      }
+    }
+
+    return {
       type: detailType,
       id: detailEntityId,
       title,
@@ -860,18 +878,20 @@ const DetailScreen = ({
             songs: songList,
           }),
       tracks: songList,
-    }),
-    [
-      detailType,
-      detailEntityId,
-      title,
-      uri,
-      isMyPlaylist,
-      playlist,
-      album,
-      songList,
-    ]
-  )
+    }
+  }, [
+    isSong,
+    songId,
+    song,
+    songList,
+    title,
+    uri,
+    detailType,
+    detailEntityId,
+    isMyPlaylist,
+    playlist,
+    album,
+  ])
 
   const handlePlaySong = useCallback(
     (target: any) => {

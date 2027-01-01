@@ -14,6 +14,7 @@ import { useRouter } from "next/navigation"
 import { usePlayerStore } from "../store/usePlayerStore"
 import useSuggestedSongs from "../hooks/useSuggestedSongs"
 import { UniversalMediaType, useUniversalPlay } from "../hooks/useUniversalPlay"
+import Link from "next/link"
 
 type MediaKind = "album" | "artist" | "playlist"
 
@@ -25,10 +26,15 @@ const SECTION_TITLES: Record<ResultKind, string> = {
 }
 
 const subtitleOf = (kind: ResultKind, item: any) => {
-  if (kind === "song") return item?.artists?.primary?.[0]?.name
-  if (kind === "album") return item?.year ? `Album · ${item.year}` : "Album"
-  if (kind === "artist") return "Artist"
-  return "Playlist"
+  if (kind === "song") {
+    const artist = item?.artists?.primary?.[0]
+    return artist ? { label: artist.name, href: `/artist/${artist.id}` } : null
+  }
+  if (kind === "album") {
+    return { label: item?.year ? `Album · ${item.year}` : "Album", href: null }
+  }
+  if (kind === "artist") return { label: "Artist", href: null }
+  return { label: "Playlist", href: null }
 }
 
 const MediaSection = memo(
@@ -193,9 +199,23 @@ const All = ({
                 >
                   {top.item?.name}
                 </p>
-                <p className="truncate text-sm text-neutral-400">
-                  {subtitleOf(top.kind, top.item)}
-                </p>
+                {(() => {
+                  const sub = subtitleOf(top.kind, top.item)
+                  if (!sub) return null
+                  return sub.href ? (
+                    <Link
+                      href={sub.href}
+                      onClick={(e) => e.stopPropagation()}
+                      className="block truncate text-sm text-neutral-400 hover:text-white hover:underline"
+                    >
+                      {sub.label}
+                    </Link>
+                  ) : (
+                    <p className="truncate text-sm text-neutral-400">
+                      {sub.label}
+                    </p>
+                  )
+                })()}
               </div>
               <Button
                 variant="ghost"

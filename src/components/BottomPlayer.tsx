@@ -143,7 +143,7 @@ const BottomPlayer = () => {
         </div>
         <WithTooltip
           text={
-            isSongInLibrary ? "Remove from Liked Songs" : "Add to liked Songs"
+            isSongInLibrary ? "Remove from Liked Songs" : "Add to Liked Songs"
           }
         >
           <IconButton

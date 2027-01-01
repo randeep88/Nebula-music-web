@@ -125,7 +125,7 @@ const MediaCard = ({
       "Unknown artist"
     )
   }, [item, artists, type])
-  
+
   const trackCardClick = () => {
     const mediaId = item?.id ?? item?._id
     if (!mediaId) return
@@ -138,6 +138,7 @@ const MediaCard = ({
       data: type === "song" || isMyPlaylist ? item : undefined,
     })
   }
+
   const handleRoute = () => {
     const mediaId = item?.id ?? item?._id
 

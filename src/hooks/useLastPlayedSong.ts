@@ -22,7 +22,7 @@ const useLastPlayedSong = () => {
     queryKey: ["lastPlayedSong", token],
     queryFn: async () => {
       const { data: lastBody } = await backendAPI.get("/library/lastplayed")
-      const songId = unwrap(lastBody)?.songId
+      const songId = lastBody?.songId
       if (!songId) return null
 
       const { data: songBody } = await api.get(`/songs/${songId}`)

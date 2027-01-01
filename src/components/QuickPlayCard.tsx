@@ -50,8 +50,8 @@ const QuickPlayCard = ({
     >
       <div className="aspect-square h-full min-h-12 min-w-12 shrink-0">
         <SafeImage
-          name={title ?? "Recent card"}
-          uri={image}
+          name={title ?? "quick play card"}
+          uri={item?.image}
           className="h-full w-full object-cover shadow-lg shadow-neutral-900"
         />
       </div>
