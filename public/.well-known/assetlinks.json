@@ -4,7 +4,9 @@
     "target": {
       "namespace": "android_app",
       "package_name": "com.randeepssr.myapp",
-      "sha256_cert_fingerprints": ["C8:58:09:B4:92:EC:12:1D:1B:61:5B:86:6C:46:7F:B9:89:5A:25:56:92:CD:69:0B:C4:A4:19:E0:C0:83:6E:9E"]
+      "sha256_cert_fingerprints": [
+        "C8:58:09:B4:92:EC:12:1D:1B:61:5B:86:6C:46:7F:B9:89:5A:25:56:92:CD:69:0B:C4:A4:19:E0:C0:83:6E:9E"
+      ]
     }
   }
 ]
