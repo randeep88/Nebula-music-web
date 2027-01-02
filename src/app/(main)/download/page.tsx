@@ -27,7 +27,7 @@ const Android = (props: React.SVGProps<SVGSVGElement>) => (
 )
 
 const APK_URL =
-  "https://github.com/randeep88/Nebula-v3/releases/download/v3.1.1/Nebula.apk"
+  "https://github.com/randeep88/Nebula-v3/releases/download/v3.1.1/Nebula-v3.1.1.apk"
 
 const DownloadAppPage = () => {
   const trackId = useSearchParams().get("track")
