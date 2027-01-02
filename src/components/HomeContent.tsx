@@ -49,7 +49,7 @@ const HomeContent = () => {
   }
 
   return (
-    <div className="relative isolate py-10">
+    <div className="relative isolate lg:py-10 py-5">
       <div
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 transition-colors duration-700 ease-in-out"
         style={{
@@ -62,7 +62,7 @@ const HomeContent = () => {
         }}
       />
 
-      <div className="relative space-y-10">
+      <div className="relative lg:space-y-10 space-y-5">
         <QuickPlayGrid />
         <DailyMixList />
         <SuggestedSongsList />

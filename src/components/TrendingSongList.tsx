@@ -37,8 +37,8 @@ const TrendingSongList = ({ title, language = "punjabi" }: Props) => {
 
   return (
     <div>
-      <div className="mb-1 flex w-full items-center justify-between px-5">
-        <h1 className="px-5 text-2xl font-bold">{title}</h1>
+      <div className="mb-1 flex w-full items-center justify-between lg:px-5">
+        <h1 className="lg:px-5 px-3 lg:text-2xl text-xl font-bold">{title}</h1>
         <div className="flex items-center gap-1">
           <Button
             onClick={() => openSection(`trending-${language}`, `${title}`)}
@@ -50,25 +50,26 @@ const TrendingSongList = ({ title, language = "punjabi" }: Props) => {
         </div>
       </div>
 
-      <div className="group/scroll w-full">
-        <HorizontalScrollArea
-          fade={true}
-          showButtons={true}
-          contentClassName="flex w-max px-7 pb-2"
-        >
-          {trending.map((item: any, index: number) => (
-            <div key={item.id ?? index} className="shrink-0">
-              <MediaCard
-                item={item}
-                type="song"
-                width={200}
-                isPlaying={isSongPlaying(item)}
-                onPress={() => handlePress(item)}
-              />
-            </div>
-          ))}
-        </HorizontalScrollArea>
-      </div>
+      <HorizontalScrollArea
+        fade={true}
+        showButtons={true}
+        contentClassName="flex w-max lg:px-7 pb-2"
+      >
+        {trending.map((item: any, index: number) => (
+          <div
+            key={item.id ?? index}
+            className="w-32 shrink-0 sm:w-40 md:w-48 lg:w-50"
+          >
+            <MediaCard
+              item={item}
+              type="song"
+              width="100%"
+              isPlaying={isSongPlaying(item)}
+              onPress={() => handlePress(item)}
+            />
+          </div>
+        ))}
+      </HorizontalScrollArea>
     </div>
   )
 }

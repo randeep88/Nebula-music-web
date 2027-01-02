@@ -151,7 +151,7 @@ export const SearchContent = () => {
 
   if (isSearch) {
     return (
-      <div className="mt-10 px-10">
+      <div className="mt-10 lg:px-10 px-3">
         <h1 className="mb-5 text-2xl font-bold">Browse all</h1>
 
         <div className="grid grid-cols-4 gap-5">
@@ -171,7 +171,7 @@ export const SearchContent = () => {
     <ScrollArea className="h-full">
       <TopTabs
         renderHeader={(tabs) => (
-          <header className="sticky top-0 z-10 flex shrink-0 items-center gap-2 bg-secondary p-5">
+          <header className="sticky top-0 z-10 flex shrink-0 items-center gap-2 bg-secondary lg:p-5 p-3">
             {tabs}
           </header>
         )}

@@ -45,38 +45,63 @@ const Header = () => {
   }
 
   return (
-    <header className="flex h-16 w-full items-center justify-between gap-4 px-6">
-      {/* Logo */}
+    <header className="flex h-16 w-full items-center justify-between gap-2 px-3 lg:gap-4 lg:px-6">
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        className="flex shrink-0 items-center justify-start lg:hidden"
+      >
+        <Icon name="menu" />
+      </Button>
 
-      <div className="flex w-1/4 shrink-0 items-center">
+      {/* Logo */}
+      <div className="hidden shrink-0 items-center lg:flex lg:w-1/4">
         <WithTooltip text="Nebula">
           <Image
             src="/assets/images/logo-new.png"
             alt="Nebula Logo"
-            width={50}
-            height={50}
+            width={40}
+            height={40}
             priority
-            className="object-contain"
+            className="size-8 object-contain sm:size-6 md:size-8 lg:size-10"
           />
         </WithTooltip>
       </div>
 
       {/* Navigation and Search */}
-      <div className="flex w-2/4 min-w-0 items-center justify-center gap-3">
-        <WithTooltip text="Home">
-          <Button
-            className="group rounded-full bg-muted/80"
-            size="icon-lg"
-            variant="ghost"
-            onClick={goHome}
-          >
-            <Icon
-              filled={isHome}
-              name="home"
-              className={`${isHome ? "text-white" : "text-muted-foreground group-hover:text-white"}`}
-            />
-          </Button>
-        </WithTooltip>
+      <div className="flex min-w-0 items-center justify-center lg:gap-3 gap-1 lg:w-2/4">
+        <div className="hidden lg:flex">
+          <WithTooltip text="Home">
+            <Button
+              className="group rounded-full bg-muted/80"
+              size="icon-lg"
+              variant="ghost"
+              onClick={goHome}
+            >
+              <Icon
+                filled={isHome}
+                name="home"
+                className={`${isHome ? "text-white" : "text-muted-foreground group-hover:text-white"}`}
+              />
+            </Button>
+          </WithTooltip>
+        </div>
+        <div className="block lg:hidden">
+          <WithTooltip text="Home">
+            <Button
+              className="group rounded-full bg-muted/80"
+              size="icon"
+              variant="ghost"
+              onClick={goHome}
+            >
+              <Icon
+                filled={isHome}
+                name="home"
+                className={`${isHome ? "text-white" : "text-muted-foreground group-hover:text-white"}`}
+              />
+            </Button>
+          </WithTooltip>
+        </div>
 
         <div className="relative h-full w-xl">
           <Suspense fallback={null}>
@@ -86,10 +111,10 @@ const Header = () => {
       </div>
 
       {/* Auth Buttons */}
-      <div className="flex w-1/4 shrink-0 items-center justify-end gap-2">
+      <div className="flex shrink-0 items-center justify-end gap-2 lg:w-1/4">
         <Button
           onClick={() => router.push("/download")}
-          className="me-10 font-semibold tracking-normal text-muted-foreground hover:bg-transparent! hover:text-white"
+          className="me-10 hidden font-semibold tracking-normal text-muted-foreground hover:bg-transparent! hover:text-white lg:flex"
           variant="ghost"
         >
           <Icon name="download" size={20} />

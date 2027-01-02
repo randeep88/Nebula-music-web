@@ -299,7 +299,7 @@ const Songs = ({
                 trackSongClick()
                 router.push(`/track/${songId}`)
               }}
-              className={`w-fit truncate text-[15px] font-normal hover:text-white hover:underline ${isSongPaused && "text-primary"} ${
+              className={`inline-block max-w-full truncate text-[15px] font-normal hover:text-white hover:underline ${isSongPaused && "text-primary"} ${
                 highlighted ? "text-primary" : "text-white"
               }`}
             >
@@ -314,7 +314,7 @@ const Songs = ({
               </span>
             )}
 
-            <p className="w-fit truncate text-[13px] text-neutral-400 group-hover:text-white">
+            <p className="inline-block max-w-full truncate text-[13px] text-neutral-400 group-hover:text-white">
               {artists.length > 0
                 ? artists.map((artist: any, idx: number) => (
                     <React.Fragment key={artist?.id ?? idx}>
@@ -493,19 +493,21 @@ const Songs = ({
         )}
 
         {/* Title & Subtitle */}
-        <div className="min-w-0 flex-1 flex-col gap-0.5">
-          <p
-            onClick={() => {
-              if (!songId) return
-              trackSongClick()
-              router.push(`/track/${songId}`)
-            }}
-            className={`w-fit truncate text-[15px] font-normal tracking-normal hover:text-white hover:underline ${
-              playing || isSongPaused ? "text-primary" : "text-white"
-            }`}
-          >
-            {item?.name ?? item?.title}
-          </p>
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <div className="flex min-w-0 items-center gap-0.5">
+            <p
+              onClick={() => {
+                if (!songId) return
+                trackSongClick()
+                router.push(`/track/${songId}`)
+              }}
+              className={`truncate text-[15px] font-normal tracking-normal hover:text-white hover:underline ${
+                playing || isSongPaused ? "text-primary" : "text-white"
+              }`}
+            >
+              {item?.name ?? item?.title}
+            </p>
+          </div>
 
           <div className="flex min-w-0 items-center gap-0.5">
             {item?.explicitContent && (
@@ -518,7 +520,7 @@ const Songs = ({
                 />
               </>
             )}
-            <p className="truncate text-[13px] tracking-normal text-neutral-400 group-hover:text-white">
+            <p className="inline-block max-w-full truncate text-[13px] tracking-normal text-neutral-400 group-hover:text-white">
               {artists.length > 0
                 ? artists.map((artist: any, idx: number) => (
                     <React.Fragment key={artist?.id ?? idx}>
@@ -547,7 +549,8 @@ const Songs = ({
         <div className="hidden min-w-0 md:block">
           <p
             onClick={handleAlbumClick}
-            className="w-fit cursor-pointer truncate text-[13px] text-neutral-400 transition-colors group-hover:text-white hover:text-white hover:underline"
+            title={item?.album?.name}
+            className="inline-block max-w-full min-w-0 cursor-pointer truncate text-[13px] text-neutral-400 transition-colors group-hover:text-white hover:text-white hover:underline"
           >
             {item?.album?.name}
           </p>
@@ -577,7 +580,7 @@ const Songs = ({
               className={`rounded-full p-0 transition-opacity hover:bg-transparent! ${
                 isSongInLibrary && !showAddedOnHover
                   ? "opacity-100"
-                  : "opacity-0 group-hover:opacity-100"
+                  : "opacity-100 group-hover:opacity-100 lg:opacity-0"
               }`}
             >
               {isSongInLibrary ? (
@@ -605,7 +608,9 @@ const Songs = ({
         {showOptions && (
           <div
             className={`transition-opacity ${
-              sheetOpen ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+              sheetOpen
+                ? "opacity-100"
+                : "opacity-100 group-hover:opacity-100 lg:opacity-0"
             }`}
           >
             <WithTooltip text="More">

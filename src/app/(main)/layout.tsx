@@ -41,12 +41,12 @@ const MainLayout = ({ children }: { children: any }) => {
       </div>
 
       <div
-        className={`relative flex min-h-0 w-full flex-1 gap-2 overflow-hidden bg-background px-2 ${rightbarCollapse && "pe-0"}`}
+        className={`relative flex min-h-0 w-full flex-1 gap-2 overflow-hidden bg-background lg:px-2 ${rightbarCollapse && "pe-0"}`}
       >
         {/* library  */}
         <LibraryBar />
 
-        <NavRail.Inset className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg! border-0! border-transparent! bg-secondary">
+        <NavRail.Inset className="flex min-h-0 flex-1 flex-col overflow-hidden lg:rounded-lg! rounded-none border-0! border-transparent! bg-secondary">
           {children}
         </NavRail.Inset>
 

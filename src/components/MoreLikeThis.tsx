@@ -32,22 +32,25 @@ const MoreLikeThis = ({ title = "More Like This" }: Props) => {
 
   return (
     <div>
-      <div className="mb-1 flex w-full items-center justify-between px-5">
-        <h1 className="px-5 text-2xl font-bold">{title}</h1>
+      <div className="mb-1 flex w-full items-center justify-between lg:px-5">
+        <h1 className="px-3 text-xl font-bold lg:px-5 lg:text-2xl">{title}</h1>
       </div>
 
       <div ref={wrapperRef} className="group/scroll w-full">
         <HorizontalScrollArea
           fade={true}
           showButtons={true}
-          contentClassName="flex w-max px-7 pb-2"
+          contentClassName="flex w-max lg:px-7 pb-2"
         >
           {suggestedSongs.map((item: any, index: number) => (
-            <div key={item.id ?? index} className="shrink-0">
+            <div
+              key={item.id ?? index}
+              className="w-32 shrink-0 sm:w-40 md:w-48 lg:w-50"
+            >
               <MediaCard
                 item={item}
                 type="song"
-                width={200}
+                width="100%"
                 isPlaying={isSongPlaying(item)}
                 onPress={() => handlePress(item)}
               />

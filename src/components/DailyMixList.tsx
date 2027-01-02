@@ -40,7 +40,6 @@ const DailyMixList = () => {
   const { isSongPlaying } = usePlayer()
   const { libraryItems, isLoading } = useLibrary()
   const { playEntity, shuffleEntity } = useUniversalPlay()
-  const { wrapperRef } = useHorizontalScroll(600)
 
   const dailyMix = useMemo(() => {
     const songs = (libraryItems || [])
@@ -73,13 +72,13 @@ const DailyMixList = () => {
   if (isLoading || dailyMix.length === 0) return null
 
   return (
-    <div className="mb-6">
-      <div className="mb-1 flex w-full items-center justify-between px-5">
+    <div>
+      <div className="mb-1 flex w-full items-center justify-between px-0 lg:px-5">
         <div>
-          <h2 className="px-5 text-xs font-normal text-white/60">
+          <h2 className="px-3 text-xs font-normal text-white/60 lg:px-5">
             Fresh from your library, every day.
           </h2>
-          <h1 className="px-5 text-2xl font-bold tracking-tight text-white">
+          <h1 className="px-3 lg:text-2xl text-xl font-bold tracking-tight text-white lg:px-5">
             Daily Mix
           </h1>
         </div>
@@ -100,14 +99,17 @@ const DailyMixList = () => {
         <HorizontalScrollArea
           fade={true}
           showButtons={true}
-          contentClassName="flex w-max px-7 pb-2"
+          contentClassName="flex w-max lg:px-7 px-0 pb-2"
         >
           {dailyMix.map((item: any, index: number) => (
-            <div key={item.id ?? index} className="shrink-0">
+            <div
+              key={item.id ?? index}
+              className="w-32 shrink-0 sm:w-40 md:w-48 lg:w-50"
+            >
               <MediaCard
                 item={item}
                 type="song"
-                width={200}
+                width="100%"
                 isPlaying={isSongPlaying(item)}
                 onPress={() => handlePress(item)}
               />

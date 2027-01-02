@@ -46,7 +46,7 @@ const QuickPlayCard = ({
       tabIndex={0}
       onClick={onPress}
       onKeyDown={handleKeyDown}
-      className="group @container relative flex aspect-22/4 min-h-12 w-full min-w-0 cursor-pointer items-center gap-[1cqw] overflow-hidden rounded bg-white/10 text-left transition-all duration-200 hover:bg-white/20"
+      className="group @container relative flex aspect-22/4 min-h-12 w-full min-w-0 cursor-pointer items-center lg:gap-[1cqw] gap-[2cqw] overflow-hidden rounded bg-white/10 text-left transition-all duration-200 hover:bg-white/20"
     >
       <div className="aspect-square h-full min-h-12 min-w-12 shrink-0">
         <SafeImage

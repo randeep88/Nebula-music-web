@@ -1,6 +1,6 @@
 "use client"
 
-import { Button, ScrollArea } from "panelui-web"
+import { Button } from "panelui-web"
 import { RecentItem, useRecentStore } from "@/src/store/useRecentStore"
 import { usePlayer } from "@/src/hooks/usePlayer"
 import { useHorizontalScroll } from "@/src/hooks/useHorizontalScroll"
@@ -43,8 +43,8 @@ const RecentsList = ({ title = "Recents", onPress }: Props) => {
 
   return (
     <div>
-      <div className="mb-1 flex w-full items-center justify-between px-5">
-        <h1 className="px-5 text-2xl font-bold">{title}</h1>
+      <div className="mb-1 flex w-full items-center justify-between lg:px-5">
+        <h1 className="px-3 text-xl font-bold lg:px-5 lg:text-2xl">{title}</h1>
         <div className="flex items-center gap-2">
           <Button
             size="sm"
@@ -57,51 +57,49 @@ const RecentsList = ({ title = "Recents", onPress }: Props) => {
         </div>
       </div>
 
-      <div ref={wrapperRef} className="group/scroll w-full">
-        <HorizontalScrollArea
-          fade={true}
-          showButtons={true}
-          contentClassName="flex w-max px-7 pb-2"
-        >
-          {recents.map((item: RecentItem, index: number) => {
-            const raw = getRawEntity(item)
-            const cardItem = {
-              ...raw,
-              id: raw?.id ?? raw?._id ?? item.id,
-              name: raw?.name ?? raw?.title ?? item.title,
-              image: raw?.image ?? raw?.coverImage ?? item.image,
-            }
-            const isMyPlaylist =
-              cardItem?.type === "my-playlist" ||
-              Boolean(cardItem?._id && Array.isArray(cardItem?.songs))
+      <HorizontalScrollArea
+        fade={true}
+        showButtons={true}
+        contentClassName="flex w-max lg:px-7 pb-2"
+      >
+        {recents.map((item: RecentItem, index: number) => {
+          const raw = getRawEntity(item)
+          const cardItem = {
+            ...raw,
+            id: raw?.id ?? raw?._id ?? item.id,
+            name: raw?.name ?? raw?.title ?? item.title,
+            image: raw?.image ?? raw?.coverImage ?? item.image,
+          }
+          const isMyPlaylist =
+            cardItem?.type === "my-playlist" ||
+            Boolean(cardItem?._id && Array.isArray(cardItem?.songs))
 
-            return (
-              <div
-                key={`${item.type}-${item.id ?? index}`}
-                className="shrink-0"
-              >
-                <MediaCard
-                  width={200}
-                  item={cardItem}
-                  type={item.type}
-                  isMyPlaylist={isMyPlaylist}
-                  isPlaying={
-                    item.type === "song" ? isSongPlaying(cardItem) : false
-                  }
-                  resolveTracks={() =>
-                    resolveEntityTracks({
-                      type: isMyPlaylist ? "my-playlist" : item.type,
-                      id: cardItem.id,
-                      item: cardItem,
-                    })
-                  }
-                  onPress={() => onPress({ ...item, data: cardItem })}
-                />
-              </div>
-            )
-          })}
-        </HorizontalScrollArea>
-      </div>
+          return (
+            <div
+              key={`${item.type}-${item.id ?? index}`}
+              className="w-32 shrink-0 sm:w-40 md:w-48 lg:w-50"
+            >
+              <MediaCard
+                width="100%"
+                item={cardItem}
+                type={item.type}
+                isMyPlaylist={isMyPlaylist}
+                isPlaying={
+                  item.type === "song" ? isSongPlaying(cardItem) : false
+                }
+                resolveTracks={() =>
+                  resolveEntityTracks({
+                    type: isMyPlaylist ? "my-playlist" : item.type,
+                    id: cardItem.id,
+                    item: cardItem,
+                  })
+                }
+                onPress={() => onPress({ ...item, data: cardItem })}
+              />
+            </div>
+          )
+        })}
+      </HorizontalScrollArea>
 
       <ClearRecentDialog
         onConfirm={clearRecents}

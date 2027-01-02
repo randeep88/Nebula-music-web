@@ -170,7 +170,7 @@ const RightSidebar = () => {
     <div
       ref={panelRef}
       style={rightbarCollapse ? undefined : { width }}
-      className={`group/queue-parent relative flex h-full shrink-0 flex-col overflow-hidden rounded-lg bg-secondary select-none ${
+      className={`group/queue-parent relative lg:flex hidden h-full shrink-0 flex-col overflow-hidden rounded-lg bg-secondary select-none ${
         rightbarCollapse ? "w-10 hover:w-15" : ""
       } ${isResizing ? "" : "transition-[width] duration-200 ease-in-out"}`}
     >

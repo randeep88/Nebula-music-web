@@ -297,7 +297,7 @@ const LibraryBar = () => {
     <div
       ref={panelRef}
       style={{ width: isLibraryCollapsed ? COLLAPSED_WIDTH : width }}
-      className={`relative flex h-full shrink-0 flex-col overflow-hidden rounded-lg bg-secondary select-none ${
+      className={`relative lg:flex hidden h-full shrink-0 flex-col overflow-hidden rounded-lg bg-secondary select-none ${
         isResizing ? "" : "transition-[width] duration-200 ease-in-out"
       }`}
     >

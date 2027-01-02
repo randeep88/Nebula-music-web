@@ -26,8 +26,8 @@ const QuickPlayGrid = () => {
   if (!shortcuts.length) return null
 
   return (
-    <div className="px-10">
-      <div className="grid grid-cols-4 gap-2.5">
+    <div className="mb-10 px-3 lg:px-10">
+      <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
         {shortcuts.map((item) => {
           const { isPlayingFromIt } = getEntityPlaybackState(item.type, item.id)
 

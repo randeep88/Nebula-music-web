@@ -264,14 +264,14 @@ const MediaCard = ({
         <div className="flex min-w-0 flex-1 flex-col">
           <div className="flex w-full min-w-0 items-center gap-1.5">
             <p
-              className={`line-clamp-2 text-left text-base font-normal hover:text-white hover:underline ${
+              className={`lg:line-clamp-2 line-clamp-1 text-left lg:text-base text-sm font-normal hover:text-white hover:underline ${
                 showPlaying ? "text-primary" : "text-foreground"
               }`}
             >
               {item?.name ?? item?.title}
             </p>
           </div>
-          <p className="truncate text-[13px] text-neutral-400">
+          <p className="truncate lg:text-[13px] text-xs text-neutral-400">
             {type === "artist" || type === "playlist"
               ? subtitle
               : artists.length > 0

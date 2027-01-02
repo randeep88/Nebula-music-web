@@ -1,19 +1,13 @@
 "use client"
 
-import { useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"
 import { Clock, Loader2, Search } from "lucide-react"
 import All from "./All"
 import Songs from "./Songs"
 import MediaCard from "./MediaCard"
 import { Empty } from "./EmptyView"
-import { useRecentStore } from "../store/useRecentStore"
 import { usePlayerStore } from "../store/usePlayerStore"
 import { useSearchResults } from "../hooks/useSearchResults"
-import { getPlaylistTracks } from "../hooks/usePlaylistData"
-import { getAlbumTracks } from "../hooks/useAlbumData"
-import { getArtistTracks } from "../hooks/useArtistData"
-import { toRecentItem } from "../utils/toRecentItem"
 import { useEffect, useRef } from "react"
 import { Button } from "panelui-web"
 import { useUniversalPlay } from "../hooks/useUniversalPlay"
@@ -200,7 +194,7 @@ const TabContent = ({ type }: TabContentProps) => {
     }
 
     return (
-      <div className="grid min-w-0 grid-cols-[repeat(auto-fill,minmax(180px,1fr))] px-5">
+      <div className="grid min-w-0 grid-cols-[repeat(auto-fill,minmax(180px,1fr))] px-3 lg:px-5">
         {items.map((item: any, index: number) => (
           <MediaCard
             key={String(item.id ?? index)}
@@ -241,8 +235,8 @@ const TabContent = ({ type }: TabContentProps) => {
         (songs.length === 0 ? (
           <Empty label="songs" />
         ) : (
-          <div className="flex flex-col gap-1 px-5 pb-24">
-            <div className="tracking-tigher sticky top-14 z-30 mb-2 grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b border-border bg-secondary px-2 py-2 text-sm text-muted-foreground transition-colors duration-200 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_auto]">
+          <div className="flex flex-col gap-1 lg:px-5 px-3 pb-24">
+            <div className="tracking-tigher sticky top-14 z-30 mb-2 hidden lg:grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b border-border bg-secondary px-2 py-2 text-sm text-muted-foreground transition-colors duration-200 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_auto]">
               <div className="flex min-w-0 items-center gap-3">
                 <span className="flex w-10 shrink-0 items-center justify-center">
                   #

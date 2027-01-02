@@ -80,11 +80,8 @@ export default function Searchbar() {
 
   return (
     <div className="relative w-full">
-      <div className="focus-within:bg- group flex h-11.5 w-full items-center gap-3 rounded-full border border-transparent bg-muted/80 px-4 transition-all duration-300 focus-within:border-white/15 hover:border-white/15 hover:bg-muted">
-        <Search
-          size={22}
-          className="shrink-0 text-neutral-400 transition-all duration-300 group-hover:text-neutral-100"
-        />
+      <div className="group flex h-9 w-full items-center gap-2 rounded-full border border-transparent bg-muted/80 px-2 transition-all duration-300 focus-within:border-white/15 hover:border-white/15 hover:bg-muted lg:h-11.5 lg:gap-3 lg:px-4">
+        <Search className="size-5 shrink-0 text-neutral-400 transition-all duration-300 group-hover:text-neutral-100 lg:size-5.5" />
 
         <input
           ref={inputRef}
@@ -130,11 +127,11 @@ export default function Searchbar() {
           placeholder="What do you want to play?"
           aria-label="Search"
           autoComplete="off"
-          className="min-w-0 flex-1 bg-transparent text-base text-white placeholder-neutral-400 outline-none"
+          className="min-w-0 flex-1 bg-transparent text-[15px] text-white placeholder-neutral-400 outline-none lg:text-base"
         />
 
         {!open && !inputValue && (
-          <div className="flex items-center gap-1 opacity-0 transition-all duration-300 group-hover:opacity-100">
+          <div className="hidden items-center gap-1 opacity-0 transition-all duration-300 group-hover:opacity-100 lg:flex">
             <kbd className="hidden shrink-0 rounded border border-neutral-500 px-1.5 text-base text-neutral-400 md:inline-block">
               Ctrl
             </kbd>
@@ -156,25 +153,27 @@ export default function Searchbar() {
           </button>
         )}
 
-        <WithTooltip text="Browse">
-          <div className="ml-1 flex h-6 shrink-0 items-center border-l border-neutral-500 pl-3">
-            <Icon
-              onClick={() => router.push("/search")}
-              filled={isSearch}
-              name="explore"
-              className={`${isSearch ? "text-white" : "text-neutral-400"} cursor-pointer transition-all active:scale-95`}
-            />
-          </div>
-        </WithTooltip>
+        <div className="hidden lg:block">
+          <WithTooltip text="Browse">
+            <div className="ml-1 flex h-6 shrink-0 items-center border-l border-neutral-500 pl-3">
+              <Icon
+                onClick={() => router.push("/search")}
+                filled={isSearch}
+                name="explore"
+                className={`${isSearch ? "text-white" : "text-neutral-400"} cursor-pointer transition-all active:scale-95`}
+              />
+            </div>
+          </WithTooltip>
+        </div>
       </div>
 
       {showDropdown && (
         <div className="absolute top-full right-0 left-0 z-999 mt-2 overflow-hidden rounded-lg bg-muted p-2 shadow-lg shadow-neutral-900">
           <div className="flex w-full items-center justify-between px-3">
-            <p className="pt-2 pb-1 text-base font-semibold text-white/90">
+            <p className="pt-2 pb-1 text-sm font-semibold text-white/90 lg:text-base">
               Recent searches
             </p>
-            <div className="flex items-center gap-2 text-xs text-muted-foreground">
+            <div className="hidden items-center gap-2 text-xs text-muted-foreground lg:flex">
               <div className="flex items-center gap-1 rounded-sm border p-1 pe-2">
                 <ArrowUp size={16} /> Up
               </div>
@@ -196,8 +195,8 @@ export default function Searchbar() {
                   idx === activeIndex ? "bg-white/15" : "hover:bg-white/10"
                 }`}
               >
-                <ClockFading size={16} className="shrink-0 text-neutral-400" />
-                <span className="min-w-0 flex-1 truncate text-base text-neutral-200">
+                <ClockFading className="size-3.5 shrink-0 text-neutral-400 lg:size-4" />
+                <span className="min-w-0 flex-1 truncate text-sm text-neutral-200 lg:text-base">
                   {item}
                 </span>
                 <button
@@ -208,9 +207,9 @@ export default function Searchbar() {
                     e.stopPropagation()
                     removeFromHistory(item)
                   }}
-                  className="shrink-0 cursor-pointer text-neutral-500 opacity-0 group-hover:opacity-100 hover:text-white"
+                  className="shrink-0 cursor-pointer text-neutral-500 opacity-100 hover:text-white lg:opacity-0 lg:group-hover:opacity-100"
                 >
-                  <X size={16} />
+                  <X className="size-3.5 lg:size-4" />
                 </button>
               </li>
             ))}
@@ -222,7 +221,7 @@ export default function Searchbar() {
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => clearHistory()}
               size="sm"
-              className="rounded-full"
+              className="rounded-full text-xs! lg:text-sm!"
             >
               Clear recent searches
             </Button>

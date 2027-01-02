@@ -1,7 +1,6 @@
 "use client"
 
 import { memo, useCallback, useMemo } from "react"
-import { useQueryClient } from "@tanstack/react-query"
 import { ResultKind, rankSearchResults } from "@/src/utils/searchRanking"
 import { usePlayer } from "@/src/hooks/usePlayer"
 import { useRecentStore } from "@/src/store/useRecentStore"
@@ -53,11 +52,11 @@ const MediaSection = memo(
 
     return (
       <section className="mb-7 w-full">
-        <h2 className="mb-1 px-5 text-2xl font-semibold tracking-tighter text-white">
+        <h2 className="mb-1 lg:px-5 px-3 text-xl font-semibold tracking-tighter text-white lg:text-2xl">
           {title}
         </h2>
 
-        <div className="grid w-full auto-rows-[0] grid-cols-[repeat(auto-fill,minmax(180px,1fr))] grid-rows-1 overflow-y-hidden px-2">
+        <div className="grid w-full auto-rows-[0] grid-cols-[repeat(auto-fill,minmax(128px,1fr))] grid-rows-2 overflow-y-hidden lg:px-2  lg:grid-cols-[repeat(auto-fill,minmax(180px,1fr))] lg:grid-rows-1">
           {data.map((item: any, index: number) => (
             <div key={item.id ?? index} className="min-w-0 overflow-hidden">
               <MediaCard
@@ -167,21 +166,21 @@ const All = ({
   }
 
   return (
-    <div className="w-full space-y-10 pb-24">
-      <div className="flex w-full items-start gap-5 px-5">
+    <div className="w-full lg:space-y-10 space-y-5 pb-24">
+      <div className="w-full items-start gap-5 px-3 lg:flex lg:px-5">
         {/* Top Result */}
         {top && (
-          <section className="mb-7 min-w-100">
-            <h2 className="mb-3 text-2xl font-semibold tracking-tighter text-white">
+          <section className="mb-7 lg:min-w-100">
+            <h2 className="mb-3 text-xl font-semibold tracking-tighter text-white lg:text-2xl">
               Top result
             </h2>
 
             <div
               onClick={handleRoute}
-              className="group relative w-full cursor-pointer flex-col items-center rounded-lg bg-white/3 p-5 pe-5 transition-all duration-300 hover:bg-white/8"
+              className="group relative flex w-full cursor-pointer items-center gap-3 rounded-lg bg-white/8 p-3 pe-20 transition-all duration-300 hover:bg-white/8 lg:flex-col lg:items-start lg:gap-0 lg:bg-white/3 lg:p-5 lg:pe-5"
             >
               <div
-                className={`size-30 shrink-0 overflow-hidden bg-neutral-800 ${
+                className={`size-18 shrink-0 overflow-hidden bg-neutral-800 lg:size-30 ${
                   top.kind === "artist" ? "rounded-full" : "rounded-sm"
                 }`}
               >
@@ -192,13 +191,14 @@ const All = ({
                 />
               </div>
 
-              <div className="mt-5 min-w-0 flex-1">
+              <div className="min-w-0 flex-1 lg:mt-5 lg:w-full">
                 <p
                   onClick={handleRoute}
-                  className="max-w-[85%] cursor-pointer truncate text-3xl font-semibold text-white hover:underline"
+                  className="cursor-pointer truncate text-xl font-semibold text-white hover:underline lg:max-w-[85%] lg:text-3xl"
                 >
                   {top.item?.name}
                 </p>
+
                 {(() => {
                   const sub = subtitleOf(top.kind, top.item)
                   if (!sub) return null
@@ -217,16 +217,17 @@ const All = ({
                   )
                 })()}
               </div>
+
               <Button
                 variant="ghost"
                 type="button"
                 size="icon-lg"
                 onClick={handlePlayClick}
-                className={`absolute right-7 bottom-0 transform ${
+                className={`absolute top-1/2 right-4 -translate-y-1/2 rounded-full p-0 transition-all duration-300 hover:bg-transparent! lg:top-auto lg:right-7 lg:bottom-0 lg:translate-y-0 ${
                   isTopResultPlaying
-                    ? "-translate-y-7 opacity-100"
-                    : "opacity-0 group-hover:-translate-y-7 group-hover:opacity-100"
-                } rounded-full p-0 transition-all duration-300 hover:bg-transparent!`}
+                    ? "opacity-100"
+                    : "opacity-100 lg:opacity-0 lg:group-hover:-translate-y-7 lg:group-hover:opacity-100"
+                }`}
               >
                 {isTopResultPlaying && playerIsPlaying ? (
                   <PauseCircle sx={{ fontSize: 60 }} className="text-primary" />
@@ -248,12 +249,22 @@ const All = ({
 
           if (kind === "song") {
             return (
-              <section key={kind} className="w-full min-w-150">
-                <h2 className="mb-1 text-2xl font-semibold tracking-tighter text-white">
+              <section key={kind} className="w-full lg:min-w-150">
+                <h2 className="mb-1 text-xl font-semibold tracking-tighter text-white lg:text-2xl">
                   {SECTION_TITLES[kind]}
                 </h2>
-                <div className="flex flex-col gap-1">
+                <div className="hidden flex-col gap-1 lg:flex">
                   {items.slice(0, 4).map((song: any, index: number) => (
+                    <Songs
+                      showAlbumName={false}
+                      key={song.id ?? String(index)}
+                      item={song}
+                      handlePlaySong={handlePlaySong}
+                    />
+                  ))}
+                </div>
+                <div className="flex flex-col gap-1 lg:hidden">
+                  {items.slice(0, 10).map((song: any, index: number) => (
                     <Songs
                       showAlbumName={false}
                       key={song.id ?? String(index)}
@@ -269,7 +280,7 @@ const All = ({
       </div>
 
       {/* remaining content */}
-      <div className="space-y-10">
+      <div className="lg:space-y-10 space-y-5">
         {kinds.map((kind) => {
           if (kind === "song") return null
 
@@ -294,11 +305,11 @@ const All = ({
       {/* Suggested songs */}
       {suggestedSongs?.length > 0 && (
         <section className="space-y-3">
-          <h2 className="px-5 text-2xl font-semibold tracking-tighter text-white">
+          <h2 className="lg:px-5 px-3 lg:text-2xl text-xl font-semibold tracking-tighter text-white">
             Recommended Songs
           </h2>
 
-          <div className="flex flex-col gap-1 px-5">
+          <div className="flex flex-col gap-1 lg:px-5 px-3">
             {suggestedSongs.slice(0, 10).map((song: any, index: number) => (
               <Songs
                 key={song?.id ?? index}
