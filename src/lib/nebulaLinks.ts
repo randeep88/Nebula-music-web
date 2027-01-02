@@ -1,9 +1,10 @@
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://nebula-music-gamma.vercel.app"
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://nebula-music-gamma.vercel.app"
 export const APK_URL = process.env.NEXT_PUBLIC_ANDROID_APK_URL ?? ""
 const ANDROID_PKG = "com.randeepssr.myapp"
 
 export const installUrl = (trackId: string) =>
-  `${SITE_URL}/get-app?track=${encodeURIComponent(trackId)}`
+  `${SITE_URL}/download?track=${encodeURIComponent(trackId)}`
 
 const isAndroid = () =>
   typeof navigator !== "undefined" && /android/i.test(navigator.userAgent)

@@ -56,13 +56,14 @@ const DownloadAppPage = () => {
       {trackId && (
         <div className="mx-auto mb-6 flex max-w-4xl flex-col items-center gap-3 rounded-2xl bg-primary/10 p-5 text-center">
           <p className="text-sm text-white/80">
-            App install ho gaya hai to is song ko app mein kholein.
+            Open this song in the Nebula app if it is already installed.
           </p>
           <button
+            type="button"
             onClick={() => openInApp(trackId)}
             className="rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-black"
           >
-            Nebula mein song kholein
+            Open in Nebula
           </button>
         </div>
       )}
