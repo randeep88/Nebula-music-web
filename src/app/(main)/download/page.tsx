@@ -10,6 +10,8 @@ import {
 } from "lucide-react"
 import Link from "next/link"
 import { ScrollArea } from "panelui-web"
+import { useSearchParams } from "next/navigation"
+import { openInApp } from "@/src/lib/nebulaLinks"
 
 const Android = (props: React.SVGProps<SVGSVGElement>) => (
   <svg {...props} preserveAspectRatio="xMidYMid" viewBox="0 0 256 150">
@@ -25,13 +27,14 @@ const Android = (props: React.SVGProps<SVGSVGElement>) => (
 )
 
 const APK_URL =
-  "https://github.com/randeep88/Nebula-v3/releases/download/v3/Nebula-v3.apk"
+  "https://github.com/randeep88/Nebula-v3/releases/download/v3.1.0/Nebula.apk"
 
 const DownloadAppPage = () => {
+  const trackId = useSearchParams().get("track")
   return (
     <ScrollArea className="flex min-h-[calc(100vh-8rem)] flex-col justify-center text-white sm:px-8">
       {/* Header */}
-      <div className="mb-10 text-center pt-10">
+      <div className="mb-10 pt-10 text-center">
         <div className="mx-auto mb-5 flex size-16 items-center justify-center rounded-2xl bg-primary/10">
           <Android className="size-10" />
         </div>
@@ -49,6 +52,20 @@ const DownloadAppPage = () => {
           everywhere.
         </p>
       </div>
+
+      {trackId && (
+        <div className="mx-auto mb-6 flex max-w-4xl flex-col items-center gap-3 rounded-2xl bg-primary/10 p-5 text-center">
+          <p className="text-sm text-white/80">
+            App install ho gaya hai to is song ko app mein kholein.
+          </p>
+          <button
+            onClick={() => openInApp(trackId)}
+            className="rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-black"
+          >
+            Nebula mein song kholein
+          </button>
+        </div>
+      )}
 
       {/* Download Options Grid */}
       <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
@@ -126,7 +143,7 @@ const DownloadAppPage = () => {
       </div>
 
       {/* Footer */}
-      <p className="mt-8 text-center text-[11px] tracking-wider text-muted-foreground uppercase pb-10">
+      <p className="mt-8 pb-10 text-center text-[11px] tracking-wider text-muted-foreground uppercase">
         Made for Android · Nebula
       </p>
     </ScrollArea>

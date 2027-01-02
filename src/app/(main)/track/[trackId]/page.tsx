@@ -11,6 +11,7 @@ import { ExclamationMark } from "lucide-react"
 import { useParams, useRouter } from "next/navigation"
 import { Button } from "panelui-web"
 import { useOpenArtistSection } from "@/src/hooks/useOpenArtistSection"
+import { OpenInNebula } from "@/src/components/OpenInNebula"
 
 const TrackDetails = () => {
   const { trackId } = useParams<{ trackId: string }>()
@@ -22,7 +23,6 @@ const TrackDetails = () => {
   const track = trackData?.[0]
   const albumId = track?.album?.id
   const { data: albumData } = useAlbumData(albumId)
-
 
   const artists = track?.artists?.primary?.length
     ? track.artists.primary
@@ -114,159 +114,163 @@ const TrackDetails = () => {
   const artistName = artistData?.name ?? artists?.[0]?.name ?? "Artist"
 
   return (
-    <DetailScreen
-      id={track.id}
-      type="Song"
-      album={track.album}
-      artists={artists}
-      title={track.name ?? "Unknown Song"}
-      uri={track.image?.[2]?.url}
-      songs={[track]}
-      songProps={{ isArtist: true }}
-      inLibrary={inLibrary}
-      libraryLoading={isAddingSong || isRemovingSong}
-      onToggleLibrary={() =>
-        inLibrary ? removeSong(track.id) : addSong(track)
-      }
-      emptyLabel="track"
-      emptyDescription="This track is not available."
-      extraSections={[
-        ...(artistData?.topSongs?.length
-          ? [
-              {
-                headerType: "simple" as const,
-                subtitle: "Popular Tracks by",
-                title: artistName,
-                type: "song" as const,
-                data: artistData.topSongs,
-                onPressItem: (item: any) => {
-                  if (!item?.id) return
-                  router.push(`/track/${item.id}`)
+    <>
+      <DetailScreen
+        id={track.id}
+        type="Song"
+        album={track.album}
+        artists={artists}
+        title={track.name ?? "Unknown Song"}
+        uri={track.image?.[2]?.url}
+        songs={[track]}
+        songProps={{ isArtist: true }}
+        inLibrary={inLibrary}
+        libraryLoading={isAddingSong || isRemovingSong}
+        onToggleLibrary={() =>
+          inLibrary ? removeSong(track.id) : addSong(track)
+        }
+        emptyLabel="track"
+        emptyDescription="This track is not available."
+        extraSections={[
+          ...(artistData?.topSongs?.length
+            ? [
+                {
+                  headerType: "simple" as const,
+                  subtitle: "Popular Tracks by",
+                  title: artistName,
+                  type: "song" as const,
+                  data: artistData.topSongs,
+                  onPressItem: (item: any) => {
+                    if (!item?.id) return
+                    router.push(`/track/${item.id}`)
+                  },
+                  // onPressShowAll: () => {
+                  //   if (!artistId) return
+                  //   openArtistSection(
+                  //     artistId,
+                  //     "top-songs",
+                  //     `Popular Tracks by ${artistName}`
+                  //   )
+                  // },
                 },
-                // onPressShowAll: () => {
-                //   if (!artistId) return
-                //   openArtistSection(
-                //     artistId,
-                //     "top-songs",
-                //     `Popular Tracks by ${artistName}`
-                //   )
-                // },
-              },
-            ]
-          : []),
+              ]
+            : []),
 
-        ...(artistData?.topAlbums?.length
-          ? [
+          ...(artistData?.topAlbums?.length
+            ? [
+                {
+                  headerType: "simple" as const,
+                  title: `Popular Albums by ${artistName}`,
+                  type: "album" as const,
+                  data: artistData.topAlbums,
+                  onPressItem: (item: any) => {
+                    if (!item?.id) return
+                    router.push(`/album/${item.id}`)
+                  },
+                  onPressShowAll: () => {
+                    if (!artistId) return
+                    openArtistSection(
+                      artistId,
+                      "top-albums",
+                      `Popular Albums by ${artistName}`
+                    )
+                  },
+                },
+              ]
+            : []),
+
+          ...(artistData?.singles?.length
+            ? [
+                {
+                  headerType: "simple" as const,
+                  title: `Popular Singles by ${artistName}`,
+                  type: "album" as const,
+                  data: artistData.singles,
+                  onPressItem: (item: any) => {
+                    if (!item?.id) return
+                    router.push(`/album/${item.id}`)
+                  },
+                  onPressShowAll: () => {
+                    if (!artistId) return
+                    openArtistSection(artistId, "singles", "Popular Singles")
+                  },
+                },
+              ]
+            : []),
+
+          ...otherArtists.flatMap((artist: any, idx: number) => {
+            const data = otherArtistQueries[idx]?.data
+            const topAlbums = data?.topAlbums ?? []
+
+            if (!topAlbums.length) return []
+
+            return [
               {
                 headerType: "simple" as const,
-                title: `Popular Albums by ${artistName}`,
+                subtitle: "Popular Releases",
+                title: data?.name ?? artist?.name ?? "Artist",
                 type: "album" as const,
-                data: artistData.topAlbums,
+                data: topAlbums,
                 onPressItem: (item: any) => {
                   if (!item?.id) return
                   router.push(`/album/${item.id}`)
                 },
                 onPressShowAll: () => {
-                  if (!artistId) return
                   openArtistSection(
-                    artistId,
+                    artist.id,
                     "top-albums",
-                    `Popular Albums by ${artistName}`
+                    `Popular Albums by ${data?.name ?? artist.name}`
                   )
                 },
               },
             ]
-          : []),
+          }),
 
-        ...(artistData?.singles?.length
-          ? [
-              {
-                headerType: "simple" as const,
-                title: `Popular Singles by ${artistName}`,
-                type: "album" as const,
-                data: artistData.singles,
-                onPressItem: (item: any) => {
-                  if (!item?.id) return
-                  router.push(`/album/${item.id}`)
+          ...(artistData?.similarArtists?.length
+            ? [
+                {
+                  headerType: "simple" as const,
+                  title: "Fans Also Like",
+                  type: "artist" as const,
+                  data: artistData.similarArtists,
+                  onPressItem: (item: any) => {
+                    if (!item?.id) return
+                    router.push(`/artist/${item.id}`)
+                  },
+                  onPressShowAll: () => {
+                    if (!artistId) return
+                    openArtistSection(
+                      artistId,
+                      "similar-artists",
+                      "Fans Also Like"
+                    )
+                  },
                 },
-                onPressShowAll: () => {
-                  if (!artistId) return
-                  openArtistSection(artistId, "singles", "Popular Singles")
+              ]
+            : []),
+
+          ...(albumData?.songs?.length
+            ? [
+                {
+                  headerType: "card" as const,
+                  subtitle: `From the ${albumReleaseType}`,
+                  title: albumData?.name ?? "Unknown Album",
+                  type: "song" as const,
+                  albumCoverUri: albumData?.image?.[2]?.url,
+                  albumId: albumData?.id,
+                  data: albumData.songs,
+                  onPressItem: (item: any) => {
+                    if (!item?.id) return
+                    router.push(`/track/${item.id}`)
+                  },
                 },
-              },
-            ]
-          : []),
-
-        ...otherArtists.flatMap((artist: any, idx: number) => {
-          const data = otherArtistQueries[idx]?.data
-          const topAlbums = data?.topAlbums ?? []
-
-          if (!topAlbums.length) return []
-
-          return [
-            {
-              headerType: "simple" as const,
-              subtitle: "Popular Releases",
-              title: data?.name ?? artist?.name ?? "Artist",
-              type: "album" as const,
-              data: topAlbums,
-              onPressItem: (item: any) => {
-                if (!item?.id) return
-                router.push(`/album/${item.id}`)
-              },
-              onPressShowAll: () => {
-                openArtistSection(
-                  artist.id,
-                  "top-albums",
-                  `Popular Albums by ${data?.name ?? artist.name}`
-                )
-              },
-            },
-          ]
-        }),
-
-        ...(artistData?.similarArtists?.length
-          ? [
-              {
-                headerType: "simple" as const,
-                title: "Fans Also Like",
-                type: "artist" as const,
-                data: artistData.similarArtists,
-                onPressItem: (item: any) => {
-                  if (!item?.id) return
-                  router.push(`/artist/${item.id}`)
-                },
-                onPressShowAll: () => {
-                  if (!artistId) return
-                  openArtistSection(
-                    artistId,
-                    "similar-artists",
-                    "Fans Also Like"
-                  )
-                },
-              },
-            ]
-          : []),
-
-        ...(albumData?.songs?.length
-          ? [
-              {
-                headerType: "card" as const,
-                subtitle: `From the ${albumReleaseType}`,
-                title: albumData?.name ?? "Unknown Album",
-                type: "song" as const,
-                albumCoverUri: albumData?.image?.[2]?.url,
-                albumId: albumData?.id,
-                data: albumData.songs,
-                onPressItem: (item: any) => {
-                  if (!item?.id) return
-                  router.push(`/track/${item.id}`)
-                },
-              },
-            ]
-          : []),
-      ]}
-    />
+              ]
+            : []),
+        ]}
+      />
+      
+      <OpenInNebula trackId={trackId} />
+    </>
   )
 }
 
