@@ -4,6 +4,18 @@ import { useAuthStore } from "../store/useAuthStore"
 import AppToast from "../components/Toast"
 import { useRouter } from "next/navigation"
 
+const getSafeReturnTo = () => {
+  if (typeof window === "undefined") return "/"
+
+  const returnTo = new URLSearchParams(window.location.search).get("returnTo")
+
+  if (!returnTo || !returnTo.startsWith("/") || returnTo.startsWith("//")) {
+    return "/"
+  }
+
+  return returnTo
+}
+
 export const useLogin = () => {
   const queryClient = useQueryClient()
   const { showToast } = AppToast()
@@ -23,15 +35,20 @@ export const useLogin = () => {
       })
       return response.data
     },
+
     onSuccess: async ({ token, user }) => {
       if (user) queryClient.setQueryData(["user", token], user)
+
       await useAuthStore.getState().setToken(token)
-      router.replace("/")
+
       showToast({
         message: "You're in! Let's go 🎧",
         variant: "success",
       })
+
+      router.replace(getSafeReturnTo())
     },
+
     onError: (err: any) => {
       console.log("failed to login: ", err)
       showToast({
